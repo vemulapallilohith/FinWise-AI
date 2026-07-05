@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Checks if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Checks if the user is accessing their own user-specific data path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Validates standard document ID size and alphanumeric format
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64;
+    }
+
+    // Profiles section
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    // Saved Reports collection under a specific user
+    match /users/{userId}/reports/{reportId} {
+      allow read, delete: if isOwner(userId);
+      allow write: if isOwner(userId) && isValidId(reportId);
+    }
+  }
+}

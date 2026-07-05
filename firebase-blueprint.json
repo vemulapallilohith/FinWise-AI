@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public or private profile of a registered user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth identifier of the user" },
+        "email": { "type": "string", "description": "The email address of the user" },
+        "displayName": { "type": "string", "description": "The display name of the user" },
+        "createdAt": { "type": "string", "description": "The date and time the user account was initialized" }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedReport": {
+      "title": "Saved Report",
+      "description": "A saved loan underwriting analysis report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique assessment identifier starting with FW-" },
+        "userId": { "type": "string", "description": "The reference to the owner user's UID" },
+        "stats": {
+          "type": "object",
+          "description": "The full numerical stats generated from the analysis"
+        },
+        "report": { "type": "string", "description": "Markdown text content of the eligibility report" },
+        "timestamp": { "type": "string", "description": "Human-readable timestamp of when it was saved" }
+      },
+      "required": ["id", "userId", "stats", "report", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": "SavedReport",
+      "description": "A collection of loan eligibility reports for the user"
+    }
+  }
+}

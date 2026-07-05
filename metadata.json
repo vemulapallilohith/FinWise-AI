@@ -1,0 +1,6 @@
+{
+  "name": "FinWise AI",
+  "description": "An intelligent financial advisor and loan eligibility expert providing professional assessments, credit analysis, risk reports, and personalized advice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

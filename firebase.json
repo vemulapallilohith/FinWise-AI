@@ -1,0 +1,12 @@
+{
+  "firestore": [
+    {
+      "database": "(default)",
+      "rules": "firestore.rules"
+    },
+    {
+      "database": "ai-studio-finwiseai-99854e2a-ecba-4b47-a4a2-c3df06386bc6",
+      "rules": "firestore.rules"
+    }
+  ]
+}
